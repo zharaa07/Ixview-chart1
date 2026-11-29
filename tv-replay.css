@@ -1,0 +1,182 @@
+/* =====================================================================
+   tv-replay.css — واجهة Bar Replay (وضع فاتح، RTL) وفق «مواصفات نظام إعادة التشغيل»
+   القياسات بالبكسل على لوحة 1728×1080.
+   ===================================================================== */
+:root {
+  --rp-ink: #131722; --rp-ink2: #242424; --rp-grey: #A8A8A8; --rp-line: #EBEBEB; --rp-hover: #F0F0F0;
+  --rp-blue: #2962FF; --rp-blue-soft: #A2B0DD; --rp-red: #F3224E; --rp-green: #0E9577; --rp-help: #BDBDBD;
+  --rp-bar-h: 187px;
+}
+body.ix-replay-on #mcGrid { bottom: var(--rp-bar-h) !important; }
+body.ix-replay-on.ix-replay-short { --rp-bar-h: 129px; }
+
+.rp-root, .rp-root * { box-sizing: border-box; }
+.rp-root, .rp-menu, .rp-dlg, .rp-dp, .rp-toast, .rp-overlay, .rp-trade {
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif; color: #131722;
+}
+.rp-root svg { display: block; flex: none; }
+
+/* ---------------------------------------------------------- الصفوف الثلاثة */
+#ixReplayBar {
+  position: fixed; left: var(--tv-toolbar-width, 34px); right: 0; bottom: 0; height: var(--rp-bar-h);
+  background: #fff; z-index: 9000; direction: rtl; user-select: none; -webkit-user-select: none;
+}
+.rp-row { position: relative; display: flex; align-items: center; background: #fff; border-top: 1px solid var(--rp-line); }
+.rp-r1 { height: 66px; direction: ltr; justify-content: center; border-bottom: none; }
+.rp-r2 { height: 58px; padding: 0 16px; gap: 20px; font-size: 24px; white-space: nowrap; overflow: hidden; }
+.rp-r3 { height: 63px; padding: 0 16px; justify-content: space-between; font-size: 24px; color: #4B4B4B; }
+#ixReplayBar.rp-short .rp-r2 { display: none; }
+
+.rp-btn { border: 0; background: transparent; cursor: pointer; color: #131722; height: 44px; min-width: 46px; padding: 0 8px;
+  border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; font: inherit; font-size: 24px; font-weight: 500; }
+.rp-btn:hover, .rp-btn:active, .rp-btn.rp-open { background: var(--rp-hover); }
+.rp-btn:focus-visible { outline: 2px solid var(--rp-blue); outline-offset: -2px; }
+.rp-btn[disabled] { opacity: .4; cursor: default; }
+.rp-btn.rp-txt { font-size: 21px; direction: rtl; }
+.rp-sep { width: 1px; height: 36px; background: var(--rp-line); margin: 0 6px; flex: none; }
+.rp-close { position: absolute; left: 40px; top: 11px; }
+.rp-cluster { display: flex; align-items: center; gap: 2px; }
+.rp-sel { direction: rtl; gap: 12px; min-width: 150px; }
+.rp-sel span { font-size: 24px; }
+.rp-chev { min-width: 49px; width: 49px; padding: 0; }
+
+.rp-range { cursor: pointer; padding: 6px 4px; border-radius: 6px; font-size: 22px; background: none; border: 0; font-family: inherit; color: #131722; }
+.rp-range:hover { background: var(--rp-hover); }
+.rp-set { background: var(--rp-hover); color: #131722; border-radius: 8px; padding: 6px 18px; height: 40px; font-size: 22px; border: 0; cursor: pointer; font-family: inherit; }
+.rp-set.rp-on { background: #131722; color: #fff; }
+.rp-spacer { flex: 1; }
+.rp-clock { color: #131722; font-size: 22px; direction: ltr; }
+.rp-tlabel { display: flex; align-items: center; gap: 8px; color: #4B4B4B; cursor: pointer; border: 0; background: none; font: inherit; font-size: 24px; padding: 4px 8px; border-radius: 8px; }
+.rp-tlabel:hover { background: var(--rp-hover); }
+.rp-dot { position: relative; }
+.rp-dot::after { content: ""; position: absolute; top: -4px; right: -4px; width: 8px; height: 8px; border-radius: 50%; background: #2BA98B; }
+
+/* ---------------------------------------------------------- القوائم المنسدلة */
+.rp-menu { position: fixed; z-index: 99990; background: #fff; border-radius: 14px; padding: 10px; direction: rtl;
+  box-shadow: 0 8px 40px rgba(0,0,0,.22), 0 2px 8px rgba(0,0,0,.08); animation: rpIn .16s ease-out; }
+@keyframes rpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rp-mt { color: var(--rp-grey); font-size: 20px; padding: 8px 12px 6px; display: flex; align-items: center; gap: 10px; }
+.rp-help { width: 24px; height: 24px; border-radius: 50%; background: var(--rp-help); color: #fff; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; cursor: help; }
+.rp-item { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 14px; border-radius: 10px; font-size: 26px;
+  cursor: pointer; color: #131722; border: 0; background: none; width: 100%; font-family: inherit; text-align: right; }
+.rp-item:hover { background: var(--rp-hover); }
+.rp-item.rp-sel-on { background: var(--rp-ink2); color: #fff; }
+.rp-item small { font-size: 22px; color: var(--rp-grey); }
+.rp-item.rp-sel-on small { color: #d0d0d0; }
+.rp-item svg { width: 31px; height: 31px; }
+.rp-hr { height: 1px; background: var(--rp-line); margin: 8px 4px; }
+.rp-switchrow { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 14px; font-size: 24px; }
+.rp-switch { width: 58px; height: 30px; border-radius: 15px; background: #A9A9A9; position: relative; border: 0; cursor: pointer; transition: background .15s; direction: ltr; padding: 0; }
+.rp-switch::after { content: ""; position: absolute; top: 3px; left: 31px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .15s; }
+.rp-switch.rp-on { background: var(--rp-ink2); }
+.rp-switch.rp-on::after { left: 3px; }
+
+/* ---------------------------------------------------------- النوافذ */
+.rp-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 99980; display: flex; align-items: center; justify-content: center; direction: rtl; }
+.rp-dlg { position: relative; background: #fff; border-radius: 14px; box-shadow: 0 12px 60px rgba(0,0,0,.3); max-width: 96vw; padding: 34px 34px 24px; animation: rpIn .18s ease-out; }
+.rp-dlg h2 { margin: 0 0 14px; font-size: 28px; font-weight: 700; line-height: 1.35; text-align: right; }
+.rp-dlg p { margin: 0 0 22px; font-size: 22px; line-height: 1.6; color: #4B4B4B; text-align: right; }
+.rp-x { position: absolute; left: 24px; top: 24px; width: 28px; height: 28px; border: 0; background: none; cursor: pointer; color: #131722; padding: 0; border-radius: 6px; }
+.rp-x:hover { background: var(--rp-hover); }
+.rp-btns { display: flex; gap: 14px; justify-content: flex-start; }
+.rp-b { height: 44px; padding: 0 22px; border-radius: 10px; font: inherit; font-size: 22px; font-weight: 600; cursor: pointer; border: 1px solid #4E4E4E; background: #fff; color: #131722; }
+.rp-b.rp-pri { background: var(--rp-ink2); color: #fff; border-color: var(--rp-ink2); }
+.rp-b:hover { filter: brightness(.94); }
+.rp-chk { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 22px; cursor: pointer; }
+.rp-chk input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border-radius: 5px; border: 2px solid #4E4E4E; background: #fff; display: grid; place-items: center; margin: 0; cursor: pointer; }
+.rp-chk input:checked { background: var(--rp-ink2); border-color: var(--rp-ink2); }
+.rp-chk input:checked::after { content: ""; width: 6px; height: 12px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px,-1px); }
+
+.rp-dlg.rp-dates { width: 458px; min-height: 530px; padding-bottom: 24px; }
+.rp-fields { display: flex; gap: 18px; margin: 34px 0 190px; direction: rtl; }   /* الفراغ بين الحقول والأزرار كما في الوثيقة — تستخدمه قائمة الساعات */
+.rp-field { height: 48px; border-radius: 10px; border: 1px solid #D5D5D5; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #fff; font-size: 26px; direction: ltr; cursor: pointer; }
+.rp-field.rp-f-date { width: 228px; }
+.rp-field.rp-f-time { width: 153px; }
+.rp-field input { border: 0; outline: 0; background: transparent; width: 100%; font: inherit; font-size: 26px; color: inherit; direction: ltr; text-align: left; padding: 0; min-width: 0; }
+.rp-field:focus-within, .rp-field.rp-focus { border: 2px solid var(--rp-blue); padding: 0 11px; }
+.rp-field.rp-dis { background: #F2F2F2; border-color: #F2F2F2; color: #A8A8A8; cursor: default; }
+.rp-field:not(.rp-dis).rp-f-time { border-color: #4E4E4E; }
+.rp-field svg { color: #888; width: 24px; height: 24px; }
+.rp-dates .rp-btns { margin-top: 12px; }
+.rp-dates .rp-b { height: 51px; border-radius: 12px; }
+.rp-dates .rp-b.rp-cancel { border: 2px solid #222; }
+.rp-err { position: absolute; right: 34px; left: 34px; bottom: 92px; color: #D32F2F; font-size: 18px; min-height: 22px; text-align: right; }
+.rp-hours { position: absolute; z-index: 2; background: #fff; border-radius: 12px; box-shadow: 0 6px 30px rgba(0,0,0,.25); padding: 8px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; direction: ltr; }
+.rp-hours button { border: 0; background: none; font: inherit; font-size: 20px; padding: 8px 6px; border-radius: 8px; cursor: pointer; }
+.rp-hours button:hover { background: var(--rp-hover); }
+.rp-hours button.rp-hsel { background: var(--rp-ink2); color: #fff; }
+
+/* ---------------------------------------------------------- منتقي التاريخ (أندرويد، أخضر) */
+.rp-scrim.rp-dark { background: rgba(0,0,0,.6); z-index: 99995; }
+.rp-dp { width: 735px; max-width: 96vw; height: 409px; background: #fff; border-radius: 6px; display: flex; overflow: hidden; direction: rtl; box-shadow: 0 10px 50px rgba(0,0,0,.5); }
+.rp-dp-side { width: 205px; background: var(--rp-green); color: #fff; padding: 22px 18px; display: flex; flex-direction: column; gap: 4px; text-align: right; flex: none; }
+.rp-dp-year { font-size: 22px; opacity: .8; cursor: pointer; background: none; border: 0; color: #fff; font-family: inherit; text-align: right; padding: 0; }
+.rp-dp-big { font-size: 52px; line-height: 1.15; font-weight: 500; cursor: pointer; }
+.rp-dp-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.rp-dp-body { flex: 1; position: relative; padding: 10px 18px 0; overflow: hidden; }
+.rp-dp-head { display: flex; align-items: center; justify-content: space-between; font-size: 22px; padding: 6px 4px 10px; }
+.rp-dp-head button { border: 0; background: none; font-size: 28px; cursor: pointer; color: #555; padding: 0 10px; font-family: inherit; }
+.rp-dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; row-gap: 2px; }
+.rp-dp-grid .wd { color: #888; font-size: 18px; padding: 4px 0; }
+.rp-dp-grid button { border: 0; background: none; width: 40px; height: 40px; margin: 0 auto; border-radius: 50%; font: inherit; font-size: 20px; cursor: pointer; color: #131722; }
+.rp-dp-grid button:hover:not([disabled]) { background: #E6F4F1; }
+.rp-dp-grid button.rp-today { border: 1px solid var(--rp-green); }
+.rp-dp-grid button.rp-picked { background: var(--rp-green); color: #fff; }
+.rp-dp-grid button[disabled] { color: #C9C9C9; cursor: default; }
+.rp-dp-years { position: absolute; inset: 0; background: #fff; overflow-y: auto; text-align: center; padding: 6px 0; }
+.rp-dp-years button { display: block; width: 100%; height: 52px; border: 0; background: none; font: inherit; font-size: 24px; cursor: pointer; color: #131722; }
+.rp-dp-years button.rp-ysel { color: var(--rp-green); font-size: 32px; font-weight: 700; }
+.rp-dp-years button[disabled] { color: #C9C9C9; cursor: default; }
+.rp-dp-foot { height: 62px; border-top: 1px solid var(--rp-line); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; flex: none; }
+.rp-dp-foot button { border: 0; background: none; color: var(--rp-green); font: inherit; font-size: 22px; font-weight: 600; cursor: pointer; padding: 10px 14px; border-radius: 6px; }
+.rp-dp-foot button:hover { background: #E6F4F1; }
+.rp-dp-foot .rp-fr { display: flex; gap: 6px; }
+
+/* ---------------------------------------------------------- وضع اختيار الشريط على الشارت */
+.rp-overlay { position: fixed; z-index: 8000; pointer-events: none; overflow: hidden; direction: ltr; }
+.rp-vline { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(41,98,255,.4); display: none; }
+.rp-dim { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(255,255,255,.68); display: none; }
+.rp-scissor { position: absolute; display: none; color: #787B86; transform: translate(-50%, 0); }
+.rp-cap { position: absolute; bottom: 2px; height: 30px; padding: 0 12px; border-radius: 6px; background: #EE4C7B00; background: rgba(41,98,255,.93); color: #fff; font-size: 17px;
+  display: none; align-items: center; white-space: nowrap; transform: translateX(-50%); direction: rtl; }
+.rp-cap.rp-ghost { background: #B7C4EE; }
+.rp-cap .rp-ev { width: 22px; height: 22px; border-radius: 50%; background: #9C27B0; margin-inline-start: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+
+/* ---------------------------------------------------------- صندوقا البيع والشراء */
+.rp-trade { position: fixed; z-index: 8100; display: none; align-items: stretch; direction: ltr; height: 40px; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.2); font-size: 15px; }
+.rp-trade button { border: 0; color: #fff; font: inherit; font-weight: 700; padding: 0 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; line-height: 1.1; min-width: 74px; text-align: center; }
+.rp-trade .rp-sell { background: var(--rp-red); }
+.rp-trade .rp-buy { background: var(--rp-blue); }
+.rp-trade .rp-mid { background: #fff; color: #787B86; display: flex; align-items: center; padding: 0 8px; font-size: 13px; min-width: 38px; justify-content: center; }
+.rp-trade small { font-size: 11px; font-weight: 500; opacity: .9; }
+body.ix-replay-selecting .rp-trade { opacity: .45; }
+
+.rp-toast { position: fixed; z-index: 99970; pointer-events: none; left: 50%; bottom: calc(var(--rp-bar-h) + 24px); transform: translateX(-50%); background: #131722; color: #fff;
+  padding: 10px 18px; border-radius: 8px; font-size: 18px; direction: rtl; max-width: 90vw; box-shadow: 0 4px 18px rgba(0,0,0,.3); }
+.rp-toast.rp-err { background: #C62828; }
+
+/* دائرة ◀◀ السوداء بجانب «تداول» */
+.rp-trade-dot { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #131722; align-items: center; justify-content: center; margin-inline-start: 6px; }
+body.ix-replay-selecting #mcGrid, body.ix-replay-selecting #chart { cursor: crosshair; }
+
+@media (max-width: 1100px) {
+  .rp-r2 { gap: 8px; font-size: 18px; } .rp-range { font-size: 17px; } .rp-btn { font-size: 19px; }
+  .rp-close { left: 8px; }
+}
+
+/* ---- تحييد قاعدة button:hover العامة في index.html (خلفية كحلية) بخصوصية أعلى ---- */
+body .rp-btn:hover, body .rp-btn.rp-open, body .rp-range:hover, body .rp-item:hover, body .rp-tlabel:hover, body .rp-x:hover,
+body .rp-dp-head button:hover, body .rp-hours button:hover { background: var(--rp-hover); color: #131722; }
+body .rp-set:hover { background: #E2E2E2; color: #131722; }
+body .rp-set.rp-on, body .rp-set.rp-on:hover { background: #131722; color: #fff; }
+body .rp-item.rp-sel-on, body .rp-item.rp-sel-on:hover { background: var(--rp-ink2); color: #fff; }
+body .rp-b:hover { background: #F3F3F3; color: #131722; filter: none; }
+body .rp-b.rp-pri, body .rp-b.rp-pri:hover { background: var(--rp-ink2); color: #fff; }
+body .rp-b.rp-pri:hover { background: #000; }
+body .rp-dp-grid button:hover:not([disabled]) { background: #E6F4F1; }
+body .rp-dp-grid button.rp-picked, body .rp-dp-grid button.rp-picked:hover { background: var(--rp-green); color: #fff; }
+body .rp-dp-foot button:hover { background: #E6F4F1; color: var(--rp-green); }
+body .rp-dp-years button:hover:not([disabled]) { background: #F3F3F3; }
+body .rp-hours button.rp-hsel, body .rp-hours button.rp-hsel:hover { background: var(--rp-ink2); color: #fff; }
+body .rp-switch, body .rp-switch:hover { background: #A9A9A9; } body .rp-switch.rp-on, body .rp-switch.rp-on:hover { background: var(--rp-ink2); }
+body .rp-trade .rp-sell, body .rp-trade .rp-sell:hover { background: var(--rp-red); } body .rp-trade .rp-buy, body .rp-trade .rp-buy:hover { background: var(--rp-blue); }

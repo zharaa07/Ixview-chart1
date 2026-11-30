@@ -1,0 +1,17 @@
+/* نافذة My Layout — ألوان مقاسة من الفيديو المرجعي */
+.ix-menu.ml-window { width: calc(594px * var(--tb-u, 1)) !important; background: #FFFFFF; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.18), 0 1px 4px rgba(0,0,0,.08); padding: 0 0 18px; overflow-y: auto; overflow-x: hidden; color: #1F1F1F; direction: ltr; scrollbar-width: thin; scrollbar-color: #C9C9C9 transparent; }
+.ml-window::-webkit-scrollbar { width: 6px; } .ml-window::-webkit-scrollbar-thumb { background: #C9C9C9; border-radius: 3px; }
+.ml-row { display: flex; align-items: center; height: 53px; box-sizing: border-box; border-bottom: 1px solid #EEEEEE; padding: 0 20px; }
+.ml-cnt { width: 34px; flex: none; font-size: 18px; color: #555555; }
+.ml-item { width: 36px; height: 36px; margin: 0 8px 0 0; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border: 2px solid transparent; border-radius: 6px; background: transparent; color: #4B4B4B; cursor: pointer; box-sizing: border-box; }
+.ml-item + .ml-item { margin-left: 0; }
+.ml-item svg { width: 30px; height: 30px; background: #fff; }
+.ml-item svg rect { stroke-width: 2; }
+.ml-item:hover { background: #F4F4F4; }
+.ml-item.ml-cur { border-color: #259066; background: #E6F4EE; }
+.ml-sync-title { margin-top: 30px; padding: 0 20px; font-size: 18px; letter-spacing: .08em; color: #555555; text-transform: uppercase; }
+.ml-sync-row { display: flex; align-items: center; justify-content: space-between; height: 57px; padding: 0 20px; font-size: 18px; color: #1F1F1F; }
+.ml-tog { position: relative; width: 56px; height: 30px; border: 0; border-radius: 15px; background: #E5E5E5; cursor: pointer; padding: 0; transition: background .15s; }
+.ml-tog::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .15s; }
+.ml-tog.on { background: #0C8759; } .ml-tog.on::after { left: 29px; box-shadow: none; }
+.ml-empty { padding: 16px; color: #555; }

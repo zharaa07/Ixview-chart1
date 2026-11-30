@@ -239,7 +239,7 @@
     // 3) التنسيق
     addBtn('fmtarrow', 599, 26, '', '', b => Menus.toggle('fmt', b, buildFmtMenu, { w: 299 }), 'قائمة التنسيق');
     addBtn('fmtname', 664, 92, '', 'ix-fmtname', b => Menus.toggle('fmt', b, buildFmtMenu, { w: 299 }), 'اسم التنسيق');
-    addBtn('layout', 737, 46, '', '', b => Menus.toggle('layout', b, buildLayoutMenu, { w: 587 }), 'تخطيط الرسوم البيانية');
+    addBtn('layout', 737, 46, '', '', b => Menus.toggle('layout', b, buildLayoutMenu, { w: 594, alignRight: true }), 'تخطيط الرسوم البيانية');
     addBtn('redo', 802, 40, '', '', () => { Menus.close(); const m = drawMgr(); if (m) { m.redo(); refreshUndoRedo(); } }, 'إعادة الإجراء');
     addBtn('undo', 854.5, 40, '', '', () => { Menus.close(); const m = drawMgr(); if (m) { m.undo(); refreshUndoRedo(); } }, 'تراجع');
     addSep(887);
@@ -416,6 +416,7 @@
   }
 
   function buildLayoutMenu(m) {
+    if (window.TVMyLayout) { window.TVMyLayout.build(m, { onLayout: () => { lastLayoutKey = null; refreshLayoutIcon(); } }); return; }
     const M = MC(), TL = window.TVLayouts;
     if (!TL || !M) { m.appendChild(el('div', 'ix-empty', 'نظام التخطيطات غير محمّل.')); return; }
     TL.groups.forEach(g => {

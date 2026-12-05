@@ -1,0 +1,146 @@
+/* =========================================================================
+   tv-symbol-search.css — نافذة بحث الأصول (TradingView فاتح، RTL)
+   المرجع: مواصفات_نافذة_بحث_الأصول (مرجع 1728×1080). كل القياسات = قيمة المرجع × --p
+   حيث --p = --tb-u × 1px (يضبطها Tv-topbar.js حسب عرض الشاشة، بين 0.6 و1.2).
+   ما لم يحدده المرجع (ارتفاع الصف، حجم الأيقونة، مقاسات الخطوط داخل الصف) قُدّر من الفيديو.
+   ========================================================================= */
+#mcSearchModal {
+  --p: calc(var(--tb-u, 1) * 1px);
+  --ss-sel: #CFE3FF;                       /* خلفية تحديد النص (المرجع: أزرق فاتح؛ قيمة الـ hex غير مقروءة في الملف) */
+  position: fixed; inset: 0; z-index: 9200; display: block; direction: rtl;
+  background: rgba(0, 0, 0, .055);         /* تعتيم خفيف ≈ #F1F1F1 فوق صفحة بيضاء */
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, Tahoma, Arial, sans-serif;
+  color: #131722; -webkit-tap-highlight-color: transparent;
+}
+#mcSearchModal.hidden { display: none; }
+#mcSearchModal *, #mcSearchModal *::before, #mcSearchModal *::after { box-sizing: border-box; }
+
+#mcSearchModal .ss-box {
+  --ss-top: calc(48 * var(--p));
+  --ss-h: min(calc(1018 * var(--p)), calc(100vh - 62 * var(--p)));
+  position: fixed; left: 50%; top: var(--ss-top); transform: translateX(-50%);
+  width: min(calc(1275 * var(--p)), calc(100vw - 16px)); height: var(--ss-h); max-height: calc(100vh - 20px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #FFFFFF; border-radius: calc(24 * var(--p)); border: 0;
+  box-shadow: 0 calc(20 * var(--p)) calc(60 * var(--p)) rgba(0, 0, 0, .22), 0 2px 10px rgba(0, 0, 0, .08);
+  animation: ssIn .16s ease-out;
+}
+/* شاشات الهاتف/التابلت الضيقة: تمتد النافذة لارتفاع الشاشة (بدل الانكماش مع مقياس سطح المكتب) */
+@media (max-width: 900px) {
+  #mcSearchModal .ss-box { --ss-h: calc(100vh - 48 * var(--p) - 14px); }
+}
+/* لوحة المفاتيح ظاهرة: تبدأ من ≈10px وتنتهي فوق اللوحة بـ ≈10px (القيم يضبطها JS من visualViewport) */
+#mcSearchModal .ss-box.ss-kb { top: var(--ss-top); height: var(--ss-h); max-height: none; animation: none; }
+@keyframes ssIn { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* ---- الجزء الثابت: البحث + الفلاتر ---- */
+#mcSearchModal .ss-head { flex: none; padding: 0 calc(30 * var(--p)); background: #fff; }
+#mcSearchModal .ss-searchrow {
+  height: calc(90 * var(--p)); min-height: 56px; display: flex; align-items: center; gap: calc(18 * var(--p));
+}
+#mcSearchModal .ss-searchic { flex: none; width: calc(30 * var(--p)); height: calc(30 * var(--p)); min-width: 20px; min-height: 20px; color: #555; display: flex; }
+#mcSearchModal .ss-searchic svg { width: 100%; height: 100%; }
+#mcSearchModal .ss-input {
+  flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; box-shadow: none;
+  font: inherit; font-size: max(16px, calc(26 * var(--p))); color: #131722; text-align: right; direction: rtl; caret-color: #000;
+}
+#mcSearchModal .ss-input::placeholder { color: #9A9A9A; opacity: 1; }
+#mcSearchModal .ss-input::selection { background: var(--ss-sel); color: #131722; }
+#mcSearchModal .ss-clear {
+  flex: none; height: calc(42 * var(--p)); min-height: 30px; width: auto; margin: 0; padding: 0; border: 0; background: transparent;
+  display: flex; align-items: center; gap: calc(16 * var(--p)); cursor: pointer; font: inherit; color: #A9A9A9; transform: none; border-radius: 10px;
+}
+#mcSearchModal .ss-clear[hidden] { display: none; }
+#mcSearchModal .ss-clear:hover { background: transparent; color: #777; }
+#mcSearchModal .ss-sep { width: 1px; height: calc(34 * var(--p)); min-height: 22px; background: #E4E4E4; }
+#mcSearchModal .ss-cleartxt { font-size: max(13px, calc(22 * var(--p))); }
+#mcSearchModal .ss-calc {
+  flex: none; width: calc(42 * var(--p)); height: calc(42 * var(--p)); min-width: 32px; min-height: 32px; margin: 0; padding: 0;
+  display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #E4E4E4; border-radius: calc(10 * var(--p));
+  color: #6b6b6b; transform: none; cursor: not-allowed; opacity: .55;
+}
+#mcSearchModal .ss-calc svg { width: calc(22 * var(--p)); height: calc(22 * var(--p)); min-width: 16px; min-height: 16px; }
+#mcSearchModal .ss-calc:hover { background: #fff; }
+
+/* ---- الشرائح ---- */
+#mcSearchModal .ss-chips {
+  height: calc(41 * var(--p)); min-height: 30px; margin: calc(13 * var(--p)) 0 calc(24 * var(--p));
+  display: flex; align-items: center; gap: calc(21 * var(--p)); overflow-x: auto; overflow-y: visible;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 0;
+}
+#mcSearchModal .ss-chips::-webkit-scrollbar { display: none; }
+#mcSearchModal .ss-chip, #mcSearchModal .ss-fchip {
+  flex: none; height: calc(41 * var(--p)); min-height: 30px; margin: 0; border: 0; border-radius: 999px; transform: none; transition: none;
+  font: inherit; font-size: max(13px, calc(22 * var(--p))); line-height: 1; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center;
+}
+#mcSearchModal .ss-chip { padding: 0 calc(26 * var(--p)); background: #F1F1F1; color: #131722; }
+#mcSearchModal .ss-chip:hover { background: #F1F1F1; }
+#mcSearchModal .ss-chip.on { background: #222222; color: #fff; }
+/* الشريحة النشطة المنقسمة: نص أبيض يميناً + دائرة داكنة بها ✕ يساراً */
+#mcSearchModal .ss-chip.ss-active { padding: 0 0 0 calc(5 * var(--p)); gap: 0; cursor: default; }
+#mcSearchModal .ss-activetxt {
+  height: 100%; margin: 0; padding: 0 calc(22 * var(--p)) 0 calc(14 * var(--p)); border: 0; background: transparent; color: #fff; font: inherit; font-size: inherit; cursor: pointer; transform: none;
+}
+#mcSearchModal .ss-activetxt:hover { background: transparent; }
+#mcSearchModal .ss-activex {
+  width: calc(31 * var(--p)); height: calc(31 * var(--p)); min-width: 22px; min-height: 22px; margin: 0; padding: 0; border: 0; border-radius: 50%;
+  background: #3a3a3a; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transform: none;
+}
+#mcSearchModal .ss-activex:hover { background: #4a4a4a; }
+#mcSearchModal .ss-activex svg { width: 42%; height: 42%; }
+/* قوائم المرشحات الإضافية (كل المصادر ˅ ...) */
+#mcSearchModal .ss-fchip { height: calc(36 * var(--p)); min-height: 28px; padding: 0 calc(20 * var(--p)); gap: calc(10 * var(--p)); background: #F1F1F1; color: #131722; margin-inline-end: 0; }
+#mcSearchModal .ss-fchip:first-of-type { margin-inline-start: calc(-3 * var(--p)); }
+#mcSearchModal .ss-fchip:hover { background: #E8E8E8; }
+#mcSearchModal .ss-fchip.set { background: #E8E8E8; }
+#mcSearchModal .ss-fchip svg { width: calc(12 * var(--p)); height: calc(8 * var(--p)); min-width: 9px; min-height: 6px; color: #555; }
+#mcSearchModal .ss-menu {
+  position: absolute; z-index: 5; min-width: calc(260 * var(--p)); max-width: calc(100% - 16px); max-height: 50%; overflow-y: auto; padding: 8px;
+  background: #fff; border-radius: calc(16 * var(--p)); box-shadow: 0 6px 28px rgba(0, 0, 0, .2), 0 0 0 1px rgba(0, 0, 0, .05);
+}
+#mcSearchModal .ss-menuitem {
+  width: 100%; height: auto; min-height: 40px; margin: 0; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: #131722;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; font: inherit; font-size: max(14px, calc(20 * var(--p))); text-align: right; transform: none; cursor: pointer;
+}
+#mcSearchModal .ss-menuitem:hover { background: #F4F4F4; }
+#mcSearchModal .ss-menuitem svg { width: 14px; height: 14px; flex: none; }
+#mcSearchModal .ss-menunote { padding: 10px 14px; color: #888; font-size: 13px; }
+
+/* ---- النتائج: الجزء الوحيد القابل للتمرير ---- */
+#mcSearchModal .ss-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 calc(18 * var(--p)) calc(18 * var(--p)); }
+#mcSearchModal .ss-row {
+  display: flex; align-items: center; gap: calc(20 * var(--p)); min-height: calc(76 * var(--p)); padding: calc(8 * var(--p)) calc(12 * var(--p));
+  border-radius: calc(12 * var(--p)); cursor: pointer; direction: rtl;
+}
+#mcSearchModal .ss-row:hover, #mcSearchModal .ss-row:active { background: #F4F4F4; }
+#mcSearchModal .ss-symic {
+  flex: none; width: calc(46 * var(--p)); height: calc(46 * var(--p)); min-width: 32px; min-height: 32px; border-radius: 50%; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: max(14px, calc(22 * var(--p)));
+}
+#mcSearchModal .ss-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(4 * var(--p)); }
+#mcSearchModal .ss-name { font-size: max(15px, calc(26 * var(--p))); font-weight: 600; color: #131722; direction: ltr; text-align: right; unicode-bidi: plaintext; line-height: 1.25; }
+#mcSearchModal .ss-l2 { display: flex; align-items: center; gap: calc(10 * var(--p)); min-width: 0; direction: ltr; justify-content: flex-end; }
+#mcSearchModal .ss-badge {
+  flex: none; padding: 2px calc(8 * var(--p)); border-radius: 5px; background: #E8E8E8; color: #000; font-size: max(9px, calc(13 * var(--p))); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; line-height: 1.5;
+}
+#mcSearchModal .ss-desc { min-width: 0; color: #555; font-size: max(12px, calc(19 * var(--p))); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#mcSearchModal .ss-side { flex: none; display: flex; align-items: center; gap: calc(14 * var(--p)); direction: ltr; color: #666; font-size: max(12px, calc(20 * var(--p))); }
+#mcSearchModal .ss-src { font-weight: 500; color: #555; }
+#mcSearchModal .ss-data { font-size: max(11px, calc(17 * var(--p))); color: #8a8a8a; white-space: nowrap; }
+#mcSearchModal .ss-star {
+  flex: none; width: calc(40 * var(--p)); min-width: 28px; height: calc(40 * var(--p)); min-height: 28px; margin: 0; padding: 0; border: 0; background: transparent; transform: none;
+  color: #c4c4c4; font-size: max(16px, calc(26 * var(--p))); line-height: 1; cursor: pointer; border-radius: 50%; opacity: 0;
+}
+#mcSearchModal .ss-row:hover .ss-star, #mcSearchModal .ss-star.on, #mcSearchModal .ss-star:focus-visible { opacity: 1; }
+@media (hover: none) { #mcSearchModal .ss-star { opacity: 1; } }
+#mcSearchModal .ss-star.on { color: #F5A400; }
+#mcSearchModal .ss-star:hover { background: #E8E8E8; }
+#mcSearchModal .ss-mark { background: var(--ss-sel); color: inherit; border-radius: 3px; padding: 0; }
+#mcSearchModal .ss-nodata { cursor: not-allowed; }
+#mcSearchModal .ss-nodata .ss-symic, #mcSearchModal .ss-nodata .ss-main, #mcSearchModal .ss-nodata .ss-src { opacity: .45; }
+#mcSearchModal .ss-nodata .ss-data { color: #B3261E; }
+#mcSearchModal .ss-empty { padding: calc(70 * var(--p)) 24px; text-align: center; }
+#mcSearchModal .ss-emptyt { font-size: max(17px, calc(28 * var(--p))); font-weight: 600; color: #131722; }
+#mcSearchModal .ss-emptys { margin-top: 8px; font-size: max(13px, calc(20 * var(--p))); color: #666; }
+#mcSearchModal :focus-visible { outline: 2px solid #2962FF; outline-offset: 2px; }
+#mcSearchModal .ss-input:focus-visible { outline: 0; }
